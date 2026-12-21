@@ -1,11 +1,10 @@
 module Main where
 
 import Data.Version (showVersion)
-import GHC.Conc (getNumProcessors)
+import Hardware (discoverHardware, printHardwareInfo)
 import Paths_drona (version)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
-import System.Info (arch, os)
 import System.IO (hPutStrLn, stderr)
 
 main :: IO ()
@@ -26,14 +25,12 @@ dronaVersion = "Drona " ++ showVersion version
 
 printNodeInfo :: IO ()
 printNodeInfo = do
-    processors <- getNumProcessors
-
     putStrLn dronaVersion
     putStrLn "Local Node"
     putStrLn "--------------------------"
-    putStrLn $ "Operating System   : " ++ os
-    putStrLn $ "CPU Architecture   : " ++ arch
-    putStrLn $ "Logical Processors : " ++ show processors
+
+    hardware <- discoverHardware
+    printHardwareInfo hardware
 
 printHelp :: IO ()
 printHelp = putStr $ unlines
