@@ -7,7 +7,7 @@ build-type:    Simple
 executable drona
     main-is:          Main.hs
     hs-source-dirs:   app, utilities
-    other-modules:    Paths_drona, Hardware
+    other-modules:    Paths_drona, Hardware, GPUFinder
     autogen-modules:  Paths_drona
 
     build-depends:

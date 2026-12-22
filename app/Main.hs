@@ -6,12 +6,14 @@ import Paths_drona (version)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import System.IO (hPutStrLn, stderr)
+import GPUFinder (discoverGPUs, printGPUInfo)
 
 main :: IO ()
 main = do
     args <- getArgs
 
     case args of
+        ["gpu"] -> discoverGPUs >>= printGPUInfo
         ["info"]      -> printNodeInfo
         ["--version"] -> putStrLn dronaVersion
         ["--help"]    -> printHelp
@@ -31,6 +33,9 @@ printNodeInfo = do
 
     hardware <- discoverHardware
     printHardwareInfo hardware
+
+    gpus <- discoverGPUs
+    printGPUInfo gpus
 
 printHelp :: IO ()
 printHelp = putStr $ unlines
